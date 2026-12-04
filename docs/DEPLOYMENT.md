@@ -74,5 +74,7 @@ Read `get_contest_bundle` for a whole contest in one call and `get_table` for th
 
 ## Deployment record
 
-No deployment has been made from this repository yet. After your own run, add the address,
-the source SHA-256 (`python scripts/preflight.py` prints it) and the report path here.
+- **Version:** `1.0.0` (GenVM v0.4 runner `v0.6.0-rc16`, Studio v0.123 / Consensus v0.6)
+- **Contract address:** [`0xF4E78F4BB457A10b3eb3Ccd26cD5cB8D31567dEB`](https://explorer-studio.genlayer.com/address/0xF4E78F4BB457A10b3eb3Ccd26cD5cB8D31567dEB)
+- **Contract source SHA-256:** `eb322725b52483c46d066d4e0bd77414836fed99b0cddbe5a5871447031eb32d`
+- **Live E2E report:** [`reports/live-e2e-20261204T172933Z.md`](../reports/live-e2e-20261204T172933Z.md) (147/147 contract checks passed)
