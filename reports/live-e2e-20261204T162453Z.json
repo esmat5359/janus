@@ -1,0 +1,49 @@
+{
+  "started": "2026-12-04T16:24:45Z",
+  "finished": "2026-12-04T16:24:53Z",
+  "contract": "0xF4E78F4BB457A10b3eb3Ccd26cD5cB8D31567dEB",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.41",
+    "network": "studionet",
+    "git_commit": "390d8fd8aa9c9fa33f7796d69e7860c497c81b9a",
+    "contract_sha256": "eb322725b52483c46d066d4e0bd77414836fed99b0cddbe5a5871447031eb32d",
+    "genlayer-py": "0.19.0",
+    "genlayer-test": "0.30.0",
+    "contract_version": "1.0.0"
+  },
+  "passed": 3,
+  "failed": 0,
+  "model_passed": 0,
+  "model_warnings": 0,
+  "strict_model": false,
+  "fatal": "",
+  "checks": [
+    {
+      "name": "contract answers get_info as Janus",
+      "passed": true,
+      "expected": "Janus",
+      "observed": "Janus",
+      "section": "0. Preflight",
+      "kind": "contract"
+    },
+    {
+      "name": "contract has every Janus feature",
+      "passed": true,
+      "expected": "['two_pass_judging', 'baseline_gate', 'tamper_detection', 'live_table', 'contest_index', 'contest_bundle', 'standing', 'no_show_dividend']",
+      "observed": "['two_pass_judging', 'baseline_gate', 'tamper_detection', 'live_table', 'contest_index', 'contest_bundle', 'standing', 'no_show_dividend']",
+      "section": "0. Preflight",
+      "kind": "contract"
+    },
+    {
+      "name": "read API answers (index, count, standing, accounting)",
+      "passed": true,
+      "expected": "list_contests / get_contest_count / get_standing / get_accounting",
+      "observed": "answered",
+      "section": "0. Preflight",
+      "kind": "contract"
+    }
+  ],
+  "transactions": [],
+  "sections": {}
+}
