@@ -297,17 +297,23 @@ class GenLayerChain(Chain):
     def _wait(self, tx_hash: str):
         interval_ms = 4000
         retries = max(10, int(self.wait_seconds * 1000 / interval_ms))
-        try:
-            return self.client.wait_for_transaction_receipt(
-                transaction_hash=tx_hash, wait_until="finalized", interval=interval_ms,
-                retries=retries,
-            )
-        except TypeError:
-            from genlayer_py.types import TransactionStatus
-            return self.client.wait_for_transaction_receipt(
-                transaction_hash=tx_hash, status=TransactionStatus.FINALIZED,
-                interval=interval_ms, retries=retries,
-            )
+        for attempt in range(12):
+            try:
+                try:
+                    return self.client.wait_for_transaction_receipt(
+                        transaction_hash=tx_hash, wait_until="finalized", interval=interval_ms,
+                        retries=retries,
+                    )
+                except TypeError:
+                    from genlayer_py.types import TransactionStatus
+                    return self.client.wait_for_transaction_receipt(
+                        transaction_hash=tx_hash, status=TransactionStatus.FINALIZED,
+                        interval=interval_ms, retries=retries,
+                    )
+            except Exception as error:  # noqa: BLE001
+                if attempt == 11 or not self._transient(error):
+                    raise
+                time.sleep(5)
 
     @staticmethod
     def _get(node: Any, key: str) -> Any:
@@ -348,7 +354,7 @@ class GenLayerChain(Chain):
         text = str(error)
         return any(marker in text for marker in (
             "429", "502", "503", "504", "Bad gateway", "Too Many Requests", "rate limit",
-            "Rate limit", "invalid JSON", "timed out", "Connection", "cannot reach"))
+            "Rate limit", "invalid JSON", "timed out", "Connection", "cannot reach", "Internal database error", "-32603"))
 
     @staticmethod
     def _field(receipt: Any, *names: str) -> str:
